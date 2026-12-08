@@ -3,6 +3,7 @@ namespace PersonalFinance.Controllers;
 #pragma warning disable CS8601 // Posible asignación de referencia nula
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
 using PersonalFinance.Helper;
 using PersonalFinance.Models;
 using PersonalFinance.Models.Enums;
@@ -35,8 +36,18 @@ public class IngresosMensualesController : BaseController
         ViewBag.Title = $"{Gestion}";
         ViewBag.Message = $"Gestión de {Modulo}";
         ViewBag.Year = Utils.GetYear(httpContext);
+        ViewBag.Buscar = "Buscar";
         try
         {
+            if (!string.IsNullOrEmpty(this.Request?.QueryString.Value) && (this.keyValuePairs.ContainsKey("year") && this.keyValuePairs["year"].ToString() == "2026"))
+            {
+                this.keyValuePairs.Clear();
+
+                this.keyValuePairs.Add("year", this.Request?.QueryString.Value.Split("=")[1].ToString());
+
+                this.serviceCaller.CacheQueryString(HttpContext, "QueryString");
+            }
+
             ingresosResponse = await this.serviceCaller.ObtenerRegistros<IngresosResponse>(ServicioEnum.Ingresos, keyValuePairs);
             
             ViewBag.Ingresos = ingresosResponse.Ingresos;
@@ -47,7 +58,8 @@ public class IngresosMensualesController : BaseController
         {
             _logger.LogCritical(ex.ToString());
 
-            return View(new List<Ingreso>());
+            ViewBag.Ingresos = new List<Ingreso>();
+            return await Task.FromResult<IActionResult>(View(ViewBag));
         }
     }
 
@@ -244,8 +256,16 @@ public class IngresosMensualesController : BaseController
                 //IngresosTipos
                 ingresosTipoResponse = await this.serviceCaller.ObtenerRegistros<IngresosTipoResponse>(ServicioEnum.IngresoTipo);
 
-                var year = Utils.GetYear(HttpContext);
+                var queryString = this.serviceCaller.CacheQueryString(HttpContext, "QueryString");
+                int year = Utils.GetYear(HttpContext);
 
+                if (!string.IsNullOrEmpty(queryString?.Result))
+                {
+                    year = int.Parse(queryString?.Result.ToString().Split("=")[1].ToString());
+                }
+
+                this.keyValuePairs.Clear();
+                this.keyValuePairs.Add("year", year);
 
                 // Obtener Ingresos
                 ingresosResponse = await this.serviceCaller.ObtenerRegistros<IngresosResponse>(ServicioEnum.Ingresos, keyValuePairs);               

@@ -91,22 +91,6 @@
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="~/css/personalfinance.styles.css">
 
-<script>
-    function CambioRecursoDelPago() {
-                console.log("CambioRecursoDelPago");
-                console.log($('#RecursoDelPago :selected').val());
-
-                $('#RecursoDelPagoSel').val($('#RecursoDelPago :selected').val());
-            };
-
-    function CambioTipoDeGasto() {
-                console.log("CambioTipoDeGasto");
-                console.log($('#TipoDeGasto :selected').val());
-
-                $('#TipoDeGastoSel').val($('#TipoDeGasto :selected').val());
-            };
-</script>
-
 <div class="text-center">
     <h1 class="display-5">@ViewBag.Title</h1>
     <p>Generación de @ViewBag.Modulo.</p>
@@ -145,19 +129,15 @@
                 <td>
                     <div class="form-group">
                         <span class="form-label">Recurso Del Pago:</span>
-                        <select id="RecursoDelPago" name="RecursoDelPago" class="form-control" asp-items="@listaEntidades" onchange="CambioRecursoDelPago()" required>
+                        <select id="RecursoDelPago" name="RecursoDelPago" class="form-control" asp-items="@listaEntidades" required>
                         </select>
-                        <span class="select-arrow"></span>
-                        <input id="RecursoDelPagoSel" name="RecursoDelPagoSel" class="form-control" value="@listaEntidades[0].Value" hidden>
                     </div>
                 </td>
                 <td>
                     <div class="form-group">
                         <span class="form-label">Tipo de Gasto:</span>
-                        <select id="TipoDeGasto" name="TipoDeGasto" class="form-control" asp-items="@listaTipoGasto" onchange="CambioTipoDeGasto()" required>
+                        <select id="TipoDeGasto" name="TipoDeGasto" class="form-control" asp-items="@listaTipoGasto" required>
                         </select>
-                        <span class="select-arrow"></span>
-                        <input id="TipoDeGastoSel" name="TipoDeGastoSel" class="form-control" value="@listaTipoGasto[0].Value" hidden>
                     </div>
                 </td>
                 <td>

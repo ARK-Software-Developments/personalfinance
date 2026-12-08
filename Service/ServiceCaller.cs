@@ -26,6 +26,19 @@ namespace PersonalFinance.Service
             this._cacheAdmin = new CacheAdmin(httpContext);
         }
 
+        public async Task<string> CacheQueryString(HttpContext httpContext, string nombre)
+        {
+            if (CacheAdmin.Existe(httpContext, nombre))
+            {
+                return CacheAdmin.Obtener(httpContext, nombre);
+            }
+            else
+            {
+                CacheAdmin.Set(httpContext, nombre, httpContext.Request.QueryString.Value.ToString());
+                return CacheAdmin.Obtener(httpContext, nombre);
+            }
+        }
+
         public async Task<T> ObtenerRegistros<T>(ServicioEnum servicio, Dictionary<string, object> keyValuePairs = null, MetodoEnum metodo = MetodoEnum.Todos)
         {
             object apiResponse;
@@ -37,8 +50,15 @@ namespace PersonalFinance.Service
                 return (T)apiResponse;
             }
 
+            
+
             // Hacer la solicitud GET a la API
             HttpResponseMessage response = await this._httpClient.GetAsync(Microservicios.get(servicio, metodo, keyValuePairs));
+
+            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+            {
+                return (T)new object();
+            }
 
             // Ensure the request was successful
             response.EnsureSuccessStatusCode();

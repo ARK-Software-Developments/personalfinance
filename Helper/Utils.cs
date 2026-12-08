@@ -313,15 +313,15 @@
                         MontoPagado = ConvertirMonto(form["MontoPagado"]),
                         MontoPresupuestado = ConvertirMonto(form["MontoPresupuestado"]),
                         TipoDePago = form["TipoDePago"].ToString(),
-                        RecursoDelPago = form.ContainsKey("RecursoDelPagoSel") ?
+                        RecursoDelPago = form.ContainsKey("RecursoDelPago") ?
                         new Entidad()
                         {
-                            Id = int.Parse(form["RecursoDelPagoSel"]),
+                            Id = int.Parse(form["RecursoDelPago"].First()),
                         } : null,
-                        TipoDeGasto = form.ContainsKey("TipoDeGastoSel") ?
+                        TipoDeGasto = form.ContainsKey("TipoDeGasto") ?
                         new TipoGasto()
                         {
-                            Id = int.Parse(form["TipoDeGastoSel"]),
+                            Id = int.Parse(form["TipoDeGasto"].First()),
                         } : null,
                     };
 
